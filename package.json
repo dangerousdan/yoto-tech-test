@@ -1,0 +1,42 @@
+{
+  "name": "yoto-tech-test",
+  "type": "module",
+  "version": "0.0.1",
+  "author": "@dangerousdan",
+  "scripts": {
+    "build": "NODE_ENV=production esbuild --bundle src/index.node.ts --outfile=dist/index.cjs --format=cjs --platform=node --target=node20",
+    "start": "node dist/index.cjs",
+    "dev": "bun --watch src/index.ts",
+    "test": "vitest",
+    "test:bench": "vitest bench",
+    "lint": "eslint {src,test}",
+    "format": "prettier -c .",
+    "typecheck": "tsc --noEmit",
+    "bench": "autocannon -c 100 -d 10 pnpm http://localhost:5088/products",
+    "bench:item": "autocannon -c 100 -d 10 http://localhost:5088/products/16c635e7-8e56-4156-ad7c-30e7359854ba"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.9",
+    "esbuild": "^0.27.3",
+    "hono": "^4.12.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.3.0",
+    "autocannon": "^8.0.0",
+    "eslint": "^10.0.2",
+    "globals": "^17.3.0",
+    "jiti": "^2.6.1",
+    "picocolors": "^1.1.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.0.18",
+    "zod": "^4.3.6"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.30.1"
+}
